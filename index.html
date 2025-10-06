@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Learning: Fundamentals of Computer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .card-hover-effect {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        .quiz-option {
+            transition: all 0.2s ease;
+        }
+        .quiz-option:hover {
+            transform: translateX(5px);
+            background-color: #f0f9ff;
+        }
+        .quiz-option.selected {
+            background-color: #bfdbfe;
+            border-color: #3b82f6;
+        }
+        .quiz-option.correct {
+            background-color: #dcfce7;
+            border-color: #22c55e;
+        }
+        .quiz-option.incorrect {
+            background-color: #fee2e2;
+            border-color: #ef4444;
+        }
+        .progress-bar-fill {
+            transition: width 0.5s ease-in-out;
+        }
+        /* Custom styles for diagrams */
+        .computer-part {
+            cursor: pointer;
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+        .computer-part:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 15px rgba(99, 102, 241, 0.8));
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header Section -->
+    <header class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-6 py-12 text-center">
+            <h1 class="text-4xl md:text-6xl font-black tracking-tight fade-in">Welcome to the World of Computers!</h1>
+            <p class="mt-4 text-lg md:text-xl max-w-3xl mx-auto fade-in" style="animation-delay: 0.2s;">Let's explore the amazing parts of a computer and what makes it so smart. Get ready to learn and play!</p>
+            <a href="#quiz-section" class="mt-8 inline-block bg-white text-indigo-600 font-bold rounded-full py-3 px-8 text-lg hover:bg-gray-100 transition duration-300 transform hover:scale-105 fade-in" style="animation-delay: 0.4s;">Jump to the Quiz Challenge!</a>
+        </div>
+    </header>
+
+    <!-- Main Learning Content -->
+    <main class="container mx-auto px-6 py-16">
+
+        <!-- Section 1: What is a Computer? -->
+        <section id="what-is-computer" class="mb-20 fade-in">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4 text-indigo-600">First, What is a Computer?</h2>
+            <p class="text-center text-lg max-w-3xl mx-auto">A computer is an electronic machine that works with information. It can store, retrieve, and process data. Think of it as a super-fast brain that helps us work, play, and learn!</p>
+            
+            <!-- IPO Cycle Diagram -->
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-5 items-center gap-4 text-center">
+                <div class="p-6 bg-white rounded-xl shadow-lg">
+                    <h3 class="font-bold text-xl text-blue-500">INPUT</h3>
+                    <p class="mt-2">We give it instructions.</p>
+                    <div class="text-5xl mt-2">⌨️</div>
+                </div>
+                <div class="text-4xl font-bold text-gray-400">➡️</div>
+                <div class="p-6 bg-white rounded-xl shadow-lg">
+                    <h3 class="font-bold text-xl text-purple-500">PROCESS</h3>
+                    <p class="mt-2">The CPU (brain) thinks.</p>
+                    <div class="text-5xl mt-2">🧠</div>
+                </div>
+                <div class="text-4xl font-bold text-gray-400">➡️</div>
+                <div class="p-6 bg-white rounded-xl shadow-lg">
+                    <h3 class="font-bold text-xl text-green-500">OUTPUT</h3>
+                    <p class="mt-2">It shows us the result.</p>
+                    <div class="text-5xl mt-2">🖥️</div>
+                </div>
+            </div>
+            <p class="text-center mt-4 text-gray-600 italic">This is called the IPO (Input-Process-Output) Cycle. It's how all computers work!</p>
+        </section>
+
+        <!-- Section 2: Parts of a Computer -->
+        <section id="parts-of-computer" class="mb-20 fade-in">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-indigo-600">Meet the Computer Family!</h2>
+            <div class="p-8 bg-white rounded-2xl shadow-2xl">
+                <p class="text-center text-lg mb-8">Click on each part of the computer to learn what it does. They all work together as a team!</p>
+                <!-- Interactive Diagram -->
+                <div class="relative max-w-4xl mx-auto">
+                    <svg viewBox="0 0 800 500" class="w-full h-auto">
+                        <!-- Monitor -->
+                        <g class="computer-part" onclick="showInfo('Monitor', 'This is the screen, or monitor. It shows you everything you are working on, like pictures, videos, and games. It\'s an OUTPUT device because it shows you the result.', '🖥️')">
+                            <rect x="250" y="100" width="300" height="200" rx="15" fill="#d1d5db"/>
+                            <rect x="265" y="115" width="270" height="170" fill="#1f2937"/>
+                            <rect x="375" y="300" width="50" height="50" fill="#d1d5db"/>
+                            <rect x="325" y="350" width="150" height="10" rx="5" fill="#9ca3af"/>
+                        </g>
+                        <!-- CPU -->
+                        <g class="computer-part" onclick="showInfo('CPU', 'This is the Central Processing Unit or CPU. It\'s the BRAIN of the computer! It does all the thinking and processing. Without it, the computer can\'t do anything.', '🧠')">
+                            <rect x="580" y="180" width="80" height="180" rx="10" fill="#9ca3af"/>
+                            <circle cx="620" cy="220" r="15" fill="#60a5fa"/>
+                            <rect x="610" y="270" width="20" height="5" fill="#4b5563"/>
+                        </g>
+                        <!-- Keyboard -->
+                        <g class="computer-part" onclick="showInfo('Keyboard', 'This is a keyboard. You use it to type letters, numbers, and symbols. It\'s an INPUT device because you use it to give information to the computer.', '⌨️')">
+                            <rect x="240" y="380" width="320" height="70" rx="10" fill="#9ca3af"/>
+                             <rect x="250" y="390" width="30" height="20" fill="#e5e7eb" rx="2"/><rect x="285" y="390" width="220" height="20" fill="#e5e7eb" rx="2"/><rect x="250" y="415" width="250" height="20" fill="#e5e7eb" rx="2"/>
+                        </g>
+                        <!-- Mouse -->
+                         <g class="computer-part" onclick="showInfo('Mouse', 'This is a mouse. It lets you point, click, and move things around on the screen. It\'s another INPUT device that helps you control the computer.', '🖱️')">
+                            <path d="M580,400 C580,380 620,380 620,400 L620,440 C620,460 580,460 580,440 Z" fill="#9ca3af"/>
+                            <line x1="600" y1="400" x2="600" y2="420" stroke="#4b5563" stroke-width="4"/>
+                        </g>
+                        <!-- Printer -->
+                         <g class="computer-part" onclick="showInfo('Printer', 'This is a printer. It takes information from the computer and prints it on paper. This is called a hard copy. It\'s an OUTPUT device.', '🖨️')">
+                            <rect x="100" y="320" width="120" height="60" fill="#d1d5db" rx="5"/>
+                            <rect x="110" y="330" width="100" height="10" fill="white"/>
+                             <rect x="110" y="380" width="100" height="10" fill="#9ca3af" rx="5"/>
+                        </g>
+                         <!-- Speakers -->
+                         <g class="computer-part" onclick="showInfo('Speakers', 'These are speakers. They produce sound from your computer, so you can listen to music or watch videos. They are OUTPUT devices.', '🔊')">
+                            <rect x="180" y="220" width="50" height="80" fill="#4b5563" rx="5"/>
+                            <circle cx="205" cy="250" r="15" fill="#d1d5db"/>
+                            <circle cx="205" cy="275" r="5" fill="#d1d5db"/>
+                             <rect x="670" y="220" width="50" height="80" fill="#4b5563" rx="5"/>
+                            <circle cx="695" cy="250" r="15" fill="#d1d5db"/>
+                            <circle cx="695" cy="275" r="5" fill="#d1d5db"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Computer's Superpowers -->
+        <section id="superpowers" class="mb-20 fade-in">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-indigo-600">Computer's Superpowers!</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Speed Card -->
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center card-hover-effect">
+                    <div class="text-6xl mb-4">⚡️</div>
+                    <h3 class="text-2xl font-bold mb-2">Super Speed</h3>
+                    <p>Computers can do millions of calculations in just one second! Much faster than any human.</p>
+                </div>
+                <!-- Accuracy Card -->
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center card-hover-effect">
+                    <div class="text-6xl mb-4">🎯</div>
+                    <h3 class="text-2xl font-bold mb-2">Amazing Accuracy</h3>
+                    <p>If you give it the correct instructions, a computer will never make a mistake. It's always precise.</p>
+                </div>
+                <!-- Diligence Card -->
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center card-hover-effect">
+                    <div class="text-6xl mb-4">🤖</div>
+                    <h3 class="text-2xl font-bold mb-2">Never Gets Tired</h3>
+                    <p>A computer can work for hours and hours without getting tired or bored. This is called diligence.</p>
+                </div>
+                <!-- Storage Card -->
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center card-hover-effect">
+                    <div class="text-6xl mb-4">📚</div>
+                    <h3 class="text-2xl font-bold mb-2">Huge Memory</h3>
+                    <p>It can store a giant amount of information, like a huge library full of books, songs, and movies.</p>
+                </div>
+                <!-- Versatility Card -->
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center card-hover-effect">
+                    <div class="text-6xl mb-4">🤹</div>
+                    <h3 class="text-2xl font-bold mb-2">Does Many Jobs</h3>
+                    <p>You can use a computer for many different tasks - drawing, writing, coding, and playing games!</p>
+                </div>
+                 <!-- Limitation Card -->
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center card-hover-effect">
+                    <div class="text-6xl mb-4">🤔</div>
+                    <h3 class="text-2xl font-bold mb-2">Needs Instructions</h3>
+                    <p>A computer is super smart, but it has no feelings and cannot think on its own. It needs us to tell it what to do!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section id="quiz-section" class="pt-16">
+            <div class="bg-white p-8 md:p-12 rounded-2xl shadow-2xl">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-2 text-indigo-600">Computer Whiz Quiz!</h2>
+                <p class="text-center text-lg mb-8 max-w-2xl mx-auto">Ready to test your knowledge? Choose a level to start the challenge. You'll have 25 questions to answer. Good luck!</p>
+
+                <div id="quiz-home">
+                    <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+                        <button onclick="startQuiz('easy')" class="w-full md:w-auto bg-green-500 text-white font-bold py-4 px-10 rounded-full text-xl hover:bg-green-600 transition duration-300 transform hover:scale-105">Level 1: Easy</button>
+                        <button onclick="startQuiz('medium')" class="w-full md:w-auto bg-yellow-500 text-white font-bold py-4 px-10 rounded-full text-xl hover:bg-yellow-600 transition duration-300 transform hover:scale-105">Level 2: Medium</button>
+                        <button onclick="startQuiz('hard')" class="w-full md:w-auto bg-red-500 text-white font-bold py-4 px-10 rounded-full text-xl hover:bg-red-600 transition duration-300 transform hover:scale-105">Level 3: Hard</button>
+                    </div>
+                </div>
+
+                <!-- Quiz Interface (hidden by default) -->
+                <div id="quiz-container" class="hidden">
+                    <div class="flex justify-between items-center mb-6">
+                        <div id="question-counter" class="text-lg font-bold"></div>
+                        <div id="timer" class="text-xl font-bold bg-indigo-100 text-indigo-700 px-4 py-2 rounded-full"></div>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-4 mb-6">
+                        <div id="progress-bar" class="bg-indigo-500 h-4 rounded-full progress-bar-fill"></div>
+                    </div>
+                    <h3 id="question-text" class="text-2xl font-bold mb-6 min-h-[6rem]"></h3>
+                    <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+                    <div class="mt-8 text-right">
+                         <button id="next-button" onclick="nextQuestion()" class="bg-indigo-600 text-white font-bold py-3 px-8 rounded-full text-lg hover:bg-indigo-700 transition duration-300 disabled:bg-gray-400">Next Question</button>
+                    </div>
+                </div>
+
+                <!-- Results Interface (hidden by default) -->
+                <div id="results-container" class="hidden text-center">
+                    <h3 class="text-4xl font-black mb-4" id="result-title"></h3>
+                    <p class="text-2xl font-bold mb-8" id="result-score"></p>
+                    <div id="answers-summary" class="text-left max-h-96 overflow-y-auto pr-4 border rounded-lg p-4"></div>
+                    <button onclick="resetQuiz()" class="mt-8 bg-indigo-600 text-white font-bold py-3 px-8 rounded-full text-lg hover:bg-indigo-700 transition duration-300">Play Again</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- Info Modal -->
+    <div id="info-modal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center p-4 z-50 hidden" onclick="closeModal()">
+        <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-8 text-center transform transition-all" onclick="event.stopPropagation()">
+            <div id="modal-emoji" class="text-7xl mb-4"></div>
+            <h3 id="modal-title" class="text-3xl font-bold mb-3"></h3>
+            <p id="modal-description" class="text-lg"></p>
+            <button onclick="closeModal()" class="mt-6 bg-indigo-600 text-white font-bold py-2 px-6 rounded-full hover:bg-indigo-700 transition duration-300">Got it!</button>
+        </div>
+    </div>
+
+
+    <script>
+        // Info Modal Logic
+        const infoModal = document.getElementById('info-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalDescription = document.getElementById('modal-description');
+        const modalEmoji = document.getElementById('modal-emoji');
+
+        function showInfo(title, description, emoji) {
+            modalTitle.textContent = title;
+            modalDescription.textContent = description;
+            modalEmoji.textContent = emoji;
+            infoModal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            infoModal.classList.add('hidden');
+        }
+
+        // Quiz Logic
+        const questionBank = {
+            easy: [
+                { q: "Which part of the computer looks like a TV screen?", o: ["CPU", "Monitor", "Keyboard", "Mouse"], a: 1, e: "The Monitor is the screen that displays images and text." },
+                { q: "Which device is used for typing letters and numbers?", o: ["Mouse", "Speaker", "Keyboard", "Scanner"], a: 2, e: "The Keyboard has keys for all letters and numbers." },
+                { q: "What is called the 'brain' of the computer?", o: ["Monitor", "Hard Disk", "RAM", "CPU"], a: 3, e: "The CPU (Central Processing Unit) performs all the processing, like a brain." },
+                { q: "Which device helps you point and click on items on the screen?", o: ["Printer", "Mouse", "Keyboard", "Speaker"], a: 1, e: "The Mouse is a pointing device used to interact with items on the screen." },
+                { q: "Which of these is an output device?", o: ["Keyboard", "Mouse", "Scanner", "Printer"], a: 3, e: "A printer is an output device because it gives you a physical copy of your work." },
+                { q: "What does a scanner do?", o: ["Plays music", "Prints paper", "Puts pictures into the computer", "Types words"], a: 2, e: "A scanner takes a physical picture or document and turns it into a digital file on the computer." },
+                { q: "Which device do you use to listen to music from the computer?", o: ["Mouse", "Speakers", "Monitor", "Keyboard"], a: 1, e: "Speakers are output devices that produce sound." },
+                { q: "Which part stores data permanently, even when the computer is off?", o: ["RAM", "CPU", "Hard Disk", "Monitor"], a: 2, e: "A Hard Disk is a storage device that keeps your files safe permanently." },
+                { q: "What does 'IPO' stand for in computing?", o: ["Internet Power On", "Input Process Output", "Internal Processing Object", "None of these"], a: 1, e: "IPO stands for Input-Process-Output, the basic cycle of how a computer works." },
+                { q: "Which of these is an input device?", o: ["Monitor", "Printer", "Webcam", "Speakers"], a: 2, e: "A webcam is an input device because it captures video and sends it into the computer." },
+                { q: "Which key on the keyboard is used to type in capital letters?", o: ["Enter", "Spacebar", "Caps Lock", "Shift"], a: 2, e: "The Caps Lock key toggles typing between lowercase and uppercase letters." },
+                { q: "What is the long bar at the bottom of the computer screen called?", o: ["Title bar", "Taskbar", "Menu bar", "Scroll bar"], a: 1, e: "The Taskbar shows your open programs and the Start Menu." },
+                { q: "A Pen Drive is used to...", o: ["Display pictures", "Type letters", "Store and carry data", "Play games"], a: 2, e: "A Pen Drive is a portable storage device." },
+                { q: "What does a printer produce?", o: ["Soft copy", "Sound", "Hard copy", "Light"], a: 2, e: "A 'hard copy' is the physical paper printed by a printer." },
+                { q: "Which device is essential for playing many computer games?", o: ["Scanner", "Joystick", "Printer", "Light pen"], a: 1, e: "A joystick is an input device often used for controlling movement in games." },
+                { q: "A microphone is used to...", o: ["See pictures", "Record sound", "Print documents", "Point on screen"], a: 1, e: "A microphone is an input device that records audio." },
+                { q: "What do you use to draw pictures in MS Paint?", o: ["Keyboard", "CPU", "Mouse", "Printer"], a: 2, e: "The mouse is used to control the cursor for drawing in MS Paint." },
+                { q: "The internet is a network of...", o: ["Schools", "Houses", "Computers", "Roads"], a: 2, e: "The internet connects millions of computers all over the world." },
+                { q: "To watch a video on the internet, you can visit which website?", o: ["Google Maps", "YouTube", "Gmail", "Calculator"], a: 1, e: "YouTube is a popular website for watching and sharing videos." },
+                { q: "What is the background picture on your computer's main screen called?", o: ["Icon", "Folder", "Wallpaper", "Taskbar"], a: 2, e: "The wallpaper is the background image of your desktop." },
+                { q: "Small pictures on the desktop that open programs are called...", o: ["Icons", "Files", "Windows", "Boxes"], a: 0, e: "Icons are small graphical representations of a program or file." },
+                { q: "Which of these is a type of computer?", o: ["Car", "Laptop", "Chair", "Table"], a: 1, e: "A laptop is a portable type of computer." },
+                { q: "Is a scanner an input or an output device?", o: ["Input", "Output", "Both", "Neither"], a: 0, e: "A scanner is an input device because it sends information into the computer." },
+                { q: "Which part of the computer do you hold in your hand?", o: ["CPU", "Monitor", "Mouse", "RAM"], a: 2, e: "The mouse is designed to be held and moved by your hand." },
+                { q: "What does a webcam do?", o: ["Prints pictures", "Plays sounds", "Captures video", "Stores files"], a: 2, e: "A webcam is a camera that captures video for the computer." },
+                { q: "To start a new drawing in MS Paint, you click on...", o: ["Save", "Open", "New", "Exit"], a: 2, e: "The 'New' option in the File menu creates a blank canvas." },
+                { q: "A single page on the internet is called a...", o: ["Website", "Web Page", "Home Page", "Web Book"], a: 1, e: "A web page is a single document on the internet." },
+                { q: "What does 'www' stand for?", o: ["World Wide Web", "World Wrestling Web", "Wide World Web", "Web World Wide"], a: 0, e: "WWW stands for World Wide Web, which is the system of interconnected web pages." },
+                { q: "What do you type into a search engine?", o: ["A story", "Your name", "Keywords", "A song"], a: 2, e: "You type keywords or phrases to search for information on a search engine like Google." },
+                { q: "In MS Word, what does the 'B' button do to text?", o: ["Makes it bigger", "Makes it bold", "Makes it beautiful", "Makes it blue"], a: 1, e: "The 'B' button stands for Bold, which makes the text thicker." },
+                { q: "Where can you find the 'Start' button on Windows?", o: ["On the desktop", "In a folder", "On the Taskbar", "At the top of the screen"], a: 2, e: "The Start button is usually located on the bottom-left of the screen on the Taskbar." },
+                { q: "Which of these devices is portable?", o: ["Desktop Computer", "Smartboard", "Tablet", "Mainframe Computer"], a: 2, e: "A tablet is a small, portable computer with a touchscreen." },
+                { q: "A QR code is usually what shape?", o: ["Circle", "Triangle", "Rectangle", "Square"], a: 3, e: "QR codes are typically square-shaped with black and white patterns." },
+                { q: "What is an email?", o: ["A paper letter", "An electronic message", "A phone call", "A video"], a: 1, e: "Email stands for electronic mail, sent over the internet." },
+                { q: "Which device is NOT an input device?", o: ["Keyboard", "Mouse", "Monitor", "Microphone"], a: 2, e: "A monitor is an output device; it displays information." },
+                { q: "What does the 'P' in CPU stand for?", o: ["Power", "Printer", "Processing", "Program"], a: 2, e: "CPU stands for Central Processing Unit." },
+                { q: "Which of these can you use to store files?", o: ["A speaker", "A webcam", "A pen drive", "A monitor"], a: 2, e: "A pen drive is a portable device used for storing files." },
+                { q: "What tool in MS Paint looks like a spray can?", o: ["Pencil", "Brush", "Airbrush", "Eraser"], a: 2, e: "The Airbrush tool creates a spray-paint effect." },
+                { q: "A collection of web pages is called a...", o: ["Web folder", "Website", "Web book", "Web system"], a: 1, e: "A website is made up of one or more related web pages." },
+                { q: "To make a video call, you need a webcam and a...", o: ["Printer", "Scanner", "Microphone", "Joystick"], a: 2, e: "You need a microphone so the other person can hear you." },
+                { q: "Which MS Paint tool helps you to add words to your drawing?", o: ["Shapes Tool", "Pencil Tool", "Text Tool", "Brush Tool"], a: 2, e: "The Text tool, which looks like the letter 'A', is used to type words." },
+                { q: "What does the 'U' button do to text in MS Word?", o: ["Makes it uppercase", "Undoes the last action", "Underlines it", "Uninstalls the program"], a: 2, e: "The 'U' button underlines the selected text." },
+                { q: "What is a 'smartphone'?", o: ["A phone that is very smart", "A phone that can do many computer-like things", "A very heavy phone", "A phone only for games"], a: 1, e: "A smartphone is a mobile phone with an advanced operating system, like a small computer." },
+                { q: "The main screen of the computer is called the ___.", o: ["First screen", "Start screen", "Desktop", "Main page"], a: 2, e: "The Desktop is the primary user interface of a computer." },
+                { q: "Which device is used to play sound for everyone in a room to hear?", o: ["Headphones", "Microphone", "Speakers", "Monitor"], a: 2, e: "Speakers broadcast sound openly, unlike headphones which are for private listening." },
+                { q: "The physical parts of a computer are called ___.", o: ["Software", "Hardware", "Programs", "Applications"], a: 1, e: "Hardware refers to the physical components you can touch." },
+                { q: "The programs on a computer are called ___.", o: ["Hardware", "Devices", "Software", "Parts"], a: 2, e: "Software is the set of instructions that tells the hardware what to do." },
+                { q: "Which storage device is fixed inside the computer?", o: ["CD", "Pen Drive", "Memory Card", "Hard disk"], a: 3, e: "The hard disk is the main storage device and is located inside the CPU tower." },
+                { q: "Which key on the keyboard moves the cursor to the next line?", o: ["Spacebar", "Enter key", "Backspace", "Shift key"], a: 1, e: "The Enter key is used to start a new line or paragraph." },
+                { q: "Which of these is a popular search engine?", o: ["Facebook", "Google", "WhatsApp", "YouTube"], a: 1, e: "Google is the world's most popular search engine for finding information online." },
+                { q: "A 'tablet' computer is operated by using ___.", o: ["A mouse", "A keyboard", "A joystick", "A touchscreen"], a: 3, e: "Tablets primarily use a touchscreen for navigation and input." },
+                { q: "What is the command to print a document in MS Word?", o: ["File -> Save", "File -> Open", "File -> Print", "File -> New"], a: 2, e: "The Print command is found under the File menu." },
+                { q: "Which Google app is used for sending and receiving emails?", o: ["Google Maps", "Gmail", "Google Photos", "Google Docs"], a: 1, e: "Gmail is Google's email service." },
+                { q: "Which of these is NOT an output device?", o: ["Monitor", "Printer", "Mouse", "Speakers"], a: 2, e: "A mouse is an input device used to control the cursor." },
+                { q: "What does RAM stand for?", o: ["Read All Memory", "Random Access Memory", "Run All Memory", "Real Access Memory"], a: 1, e: "RAM stands for Random Access Memory, a type of computer memory." },
+                { q: "A place where computers are used to print bills in a shopping mall is at the ___.", o: ["Entrance", "Parking", "Cash Counter", "Trial Room"], a: 2, e: "Computers at the cash counter are used for billing." },
+                { q: "Which part of a computer helps you to draw pictures?", o: ["CPU", "Mouse", "Speaker", "Printer"], a: 1, e: "A mouse allows you to control the cursor to draw and paint." },
+                { q: "Which of these will happen if the computer has no electricity and no UPS?", o: ["It will work faster", "It will not turn on", "It will print automatically", "It will play music"], a: 1, e: "Computers need electricity to work. A UPS is a backup power supply." },
+                { q: "The buttons on a keyboard are called ___.", o: ["Blocks", "Squares", "Keys", "Tiles"], a: 2, e: "The individual buttons on a keyboard are called keys." },
+                { q: "Which of the following can you do on the internet?", o: ["Eat food", "Play online games", "Sleep", "Touch the clouds"], a: 1, e: "The internet offers many online games that you can play with people around the world." },
+                { q: "In MS Word, if you want to save your file, which icon do you click?", o: ["A printer icon", "A floppy disk icon", "A scissors icon", "A paper icon"], a: 1, e: "The floppy disk icon is the universal symbol for saving a file." }
+            ],
+            medium: [
+                { q: "Which of the following is considered a limitation of a computer?", o: ["Speed", "It has no IQ", "Storage", "Accuracy"], a: 1, e: "Computers follow instructions but have no intelligence (IQ) or feelings of their own." },
+                { q: "RAM is a type of...", o: ["Permanent Memory", "Input Device", "Volatile Memory", "Output Device"], a: 2, e: "RAM is volatile, meaning it forgets everything when the computer is turned off. It's like a temporary scratchpad." },
+                { q: "The characteristic of a computer that means it never gets tired is called...", o: ["Speed", "Versatility", "Accuracy", "Diligence"], a: 3, e: "Diligence is the ability to work for long hours without getting tired or losing focus." },
+                { q: "Which of these is NOT a primary memory?", o: ["RAM", "ROM", "CD", "Both A and B"], a: 2, e: "A CD (Compact Disc) is a form of secondary storage, used for storing data long-term." },
+                { q: "A computer is called a 'versatile' machine because...", o: ["It is very fast", "It never makes mistakes", "It can perform many different tasks", "It can store a lot of data"], a: 2, e: "Versatility means being able to do many different things, just like a computer can be used for homework, games, and movies." },
+                { q: "Which device would you use to get an uninterrupted power supply during a power cut?", o: ["CPU", "USB", "UPS", "VDU"], a: 2, e: "A UPS (Uninterruptible Power Supply) is like a backup battery for your computer." },
+                { q: "The terms VDU, LCD, and LED are related to which part of a computer?", o: ["Mouse", "Monitor", "Printer", "Scanner"], a: 1, e: "These are all different technologies used for computer screens or Monitors." },
+                { q: "Which statement is true about ROM?", o: ["It is temporary memory", "It is permanent memory", "It is an input device", "You can easily write data to it"], a: 1, e: "ROM stands for Read-Only Memory. It holds instructions the computer needs to start up and is permanent." },
+                { q: "The CPU is made up of which three main parts?", o: ["RAM, ROM, Hard Disk", "Monitor, Keyboard, Mouse", "MU, CU, ALU", "Input, Output, Storage"], a: 2, e: "The CPU's components are the Memory Unit (MU), Control Unit (CU), and Arithmetic Logic Unit (ALU)." },
+                { q: "A trackball is most similar to which other device?", o: ["Keyboard", "Mouse", "Scanner", "Microphone"], a: 1, e: "A trackball is like an upside-down mouse; you roll a a ball with your fingers to move the pointer." },
+                { q: "Which device converts documents into a digital form?", o: ["Printer", "Monitor", "Scanner", "Plotter"], a: 2, e: "A scanner reads a physical document and creates a digital version of it on the computer." },
+                { q: "The physical parts of a computer that you can touch are called...", o: ["Software", "Hardware", "Applications", "Programs"], a: 1, e: "Hardware refers to all the physical components of a computer system." },
+                { q: "The programs and applications that run on a computer are called...", o: ["Hardware", "CPU", "Software", "Peripherals"], a: 2, e: "Software is the set of instructions that tells the hardware what to do." },
+                { q: "Which of these is a portable computer?", o: ["Desktop", "Mainframe", "Supercomputer", "Laptop"], a: 3, e: "A laptop is designed to be portable and can be carried around easily." },
+                { q: "In which place are computers used for booking tickets and showing flight schedules?", o: ["Hospital", "School", "Bank", "Airport"], a: 3, e: "Airports rely heavily on computers for managing flights, passengers, and ticketing." },
+                { q: "Unscramble the letters 'TORPIAR' to find a place where computers are used.", o: ["HOSPITAL", "AIRPORT", "SHOP", "BANK"], a: 1, e: "TORPIAR unscrambles to AIRPORT." },
+                { q: "Which of these is a storage device fixed inside the CPU box?", o: ["Pen Drive", "CD", "Hard Disk", "External Hard Disk"], a: 2, e: "The internal Hard Disk is fixed inside the CPU casing to store the operating system and files." },
+                { q: "What does the 'Flip horizontal' command do in MS Paint?", o: ["Turns it upside down", "Creates a mirror image", "Rotates it 90 degrees", "Makes it smaller"], a: 1, e: "Flip horizontal creates a side-to-side mirror image of the selection." },
+                { q: "What is an ISP?", o: ["A type of computer", "A program for drawing", "A company that provides internet", "A part of the CPU"], a: 2, e: "ISP stands for Internet Service Provider, the company you pay for internet access." },
+                { q: "The first page of any website is usually known as the...", o: ["First Page", "Main Page", "Home Page", "Start Page"], a: 2, e: "The Home Page is the main or introductory page of a website." },
+                { q: "In MS Word, what is the area where you type your document called?", o: ["Ribbon", "Title Bar", "Work Area", "Status Bar"], a: 2, e: "The Work Area is the large white space where you type your text." },
+                { q: "Who is known as the 'Father of Computer'?", o: ["Bill Gates", "Charles Babbage", "Steve Jobs", "Douglas Engelbart"], a: 1, e: "Charles Babbage is considered the 'Father of Computer' for his concept of a programmable machine." },
+                { q: "If you accidentally delete a paragraph in MS Word, what should you press?", o: ["Ctrl + S (Save)", "Ctrl + C (Copy)", "Ctrl + Z (Undo)", "Ctrl + P (Print)"], a: 2, e: "Ctrl + Z is the shortcut for the Undo command, which reverses your last action." },
+                { q: "A place on a computer where you can keep and organize files is called a...", o: ["Box", "Library", "Folder", "Desktop"], a: 2, e: "Folders are used to organize files, just like folders for paper documents." },
+                { q: "A smartboard in a classroom replaces a traditional...", o: ["Desk", "Book", "Blackboard", "Computer"], a: 2, e: "A smartboard is an interactive whiteboard that replaces a traditional blackboard or whiteboard." },
+                { q: "What does GPS help with?", o: ["Playing music", "Finding locations", "Sending emails", "Drawing pictures"], a: 1, e: "GPS (Global Positioning System) is used for navigation and finding locations." },
+                { q: "Which of these is NOT a web browser?", o: ["Google Chrome", "Mozilla Firefox", "Microsoft Word", "Safari"], a: 2, e: "Microsoft Word is a word processing program, not a web browser." },
+                { q: "What does the 'Eraser' tool do in MS Paint?", o: ["Draws a white line", "Removes parts of a drawing", "Fills color", "Selects a part of drawing"], a: 1, e: "The eraser tool is used to remove pixels or parts of your drawing." },
+                { q: "Which computer superpower means it can perform a variety of tasks?", o: ["Speed", "Accuracy", "Diligence", "Versatility"], a: 3, e: "Versatility is the ability to adapt to many different functions or activities." },
+                { q: "What is the main difference between a smartphone and a basic mobile phone?", o: ["A smartphone can make calls", "A smartphone is smaller", "A smartphone can run apps and connect to the internet", "A smartphone has a battery"], a: 2, e: "Smartphones are like mini-computers that can run various applications (apps)." },
+                { q: "If you want to save a copy of your MS Paint drawing with a different name, you should use...", o: ["Save", "Save As", "New", "Open"], a: 1, e: "'Save As' allows you to create a new copy of the file with a different name or location." },
+                { q: "What does URL stand for?", o: ["Uniform Resource Locator", "Universal Resource Link", "Uniform Record Locator", "Universal Record Link"], a: 0, e: "A URL is the unique address for a file or website on the internet." },
+                { q: "What is the function of the 'Minimize' button on a window?", o: ["Closes the window", "Makes the window smaller on screen", "Hides the window to the taskbar", "Makes the window fill the screen"], a: 2, e: "The minimize button sends the window down to the taskbar without closing it." },
+                { q: "A touchpad on a laptop works like a...", o: ["Keyboard", "Screen", "Mouse", "Speaker"], a: 2, e: "A touchpad is a built-in pointing device that functions like a mouse." },
+                { q: "Which statement is correct? (1) RAM is primary memory. (2) ROM is permanent memory.", o: ["Only 1", "Only 2", "Both 1 and 2", "Neither 1 nor 2"], a: 2, e: "Both statements are correct. RAM is a primary memory, and ROM is a permanent (non-volatile) memory." },
+                { q: "A light pen is what type of device?", o: ["Storage Device", "Output Device", "Pointing Device", "Processing Device"], a: 2, e: "A light pen is an input device used to point, click, or draw on a screen, making it a pointing device." },
+                { q: "Unscramble 'NCSANRE' to find a computer part.", o: ["SCREEN", "PRINTER", "SCANNER", "CAMERA"], a: 2, e: "NCSANRE unscrambles to SCANNER." },
+                { q: "What is the difference between a Headphone and a Speaker?", o: ["Headphones are input, Speakers are output", "Headphones are for one person, Speakers are for many", "Headphones are wireless, Speakers are wired", "No difference"], a: 1, e: "Headphones provide private audio to one user, while speakers broadcast audio for multiple people to hear." },
+                { q: "What is the function of the 'Num Lock' key on a keyboard?", o: ["Locks the numbers", "Turns the numeric keypad on/off", "Makes numbers bigger", "Adds numbers automatically"], a: 1, e: "The Num Lock key activates and deactivates the numeric keypad on the right side of many keyboards." },
+                { q: "The tool in MS Paint used to select a non-rectangular shape is called ___.", o: ["Rectangular selection", "Select all", "Free-Form selection", "Crop tool"], a: 2, e: "Free-Form selection lets you draw any shape to select a part of the image." },
+                { q: "What is the difference between a web page and a website?", o: ["They are the same", "A web page is a collection of websites", "A website is a collection of web pages", "A web page has pictures, a website does not"], a: 2, e: "A website is made up of multiple linked web pages, like a book is made up of multiple pages." },
+                { q: "In MS Word, the bar at the top with tabs like 'Home', 'Insert', 'Design' is called the ___.", o: ["Status Bar", "Taskbar", "Ribbon", "Title Bar"], a: 2, e: "The Ribbon is the main interface for all of MS Word's commands and features." },
+                { q: "Who invented the computer mouse?", o: ["Charles Babbage", "Bill Gates", "Steve Jobs", "Douglas Engelbart"], a: 3, e: "Douglas Engelbart invented the first computer mouse in the 1960s." },
+                { q: "How is a laptop different from a desktop?", o: ["It is faster", "It is portable and has a battery", "It has a bigger screen", "It cannot connect to the internet"], a: 1, e: "The main advantages of a laptop are its portability and built-in battery." },
+                { q: "What is a 'Stylus' used for?", o: ["Typing on a keyboard", "Writing or drawing on a touchscreen", "Storing data", "Printing documents"], a: 1, e: "A stylus is a pen-shaped tool used for precise input on touchscreens." },
+                { q: "A device that is considered both an input AND an output device is a ___.", o: ["Keyboard", "Mouse", "Printer", "Touchscreen"], a: 3, e: "A touchscreen displays output (like a monitor) and accepts input (your touch)." },
+                { q: "What is the purpose of the 'Crop' tool in MS Paint?", o: ["To rotate the image", "To resize the image", "To keep only the selected part of an image", "To add text to the image"], a: 2, e: "Cropping removes everything outside of the selected area." },
+                { q: "What is a 'hyperlink'?", o: ["A very fast link", "An image on a website", "A link that takes you from one webpage to another", "The name of a website"], a: 2, e: "Hyperlinks are the clickable text or images that allow you to navigate the web." },
+                { q: "What is the shortcut key combination to select the entire document in MS Word?", o: ["Ctrl + S", "Ctrl + A", "Ctrl + C", "Alt + A"], a: 1, e: "Ctrl + A stands for 'Select All'." },
+                { q: "What does it mean to 'restart' a computer?", o: ["To turn it off", "To put it to sleep", "To shut it down and turn it on again", "To close all programs"], a: 2, e: "Restarting, also known as rebooting, is a common troubleshooting step." },
+                { q: "Amazon Alexa and Google Assistant are examples of ___.", o: ["Web browsers", "Smart speakers / Virtual assistants", "Operating systems", "Hardware devices"], a: 1, e: "These are voice-controlled virtual assistants, often found in smart speakers." },
+                { q: "The main circuit board that holds the CPU and RAM is the ___.", o: ["Hard Disk", "Power Supply", "Motherboard", "Sound Card"], a: 2, e: "The motherboard is the backbone that connects all the computer's components." }
+            ],
+            hard: [
+                { q: "Raman is talking to his friend on a video call. Suddenly, his friend's picture disappears. Which device might have a problem on his friend's side?", o: ["Webcam", "Microphone", "Speakers", "Mouse"], a: 0, e: "A webcam is the camera used to capture video for a video call. If it stops working, the picture will disappear." },
+                { q: "Sara has made a digital birthday card. She wants to give 20 physical copies to her friends. Which device will help her?", o: ["Scanner", "Monitor", "Printer", "Webcam"], a: 2, e: "A printer is used to create hard copies (physical copies on paper) from a digital file." },
+                { q: "If a computer works on the IPO cycle, what device represents 'I' and 'O' respectively when you type a letter and see it on screen?", o: ["Mouse and Keyboard", "Keyboard and Monitor", "CPU and Monitor", "Speaker and Printer"], a: 1, e: "You provide Input (I) with the Keyboard, and the computer shows the Output (O) on the Monitor." },
+                { q: "A headset with a microphone can be considered as...", o: ["Only an input device", "Only an output device", "Both an input and an output device", "A storage device"], a: 2, e: "The headphones are for output (hearing sound), and the microphone is for input (speaking)." },
+                { q: "Which is the correct statement about a CPU?", o: ["It is also known as a VDU", "It is made up of MU, CU, and ALU", "It is an output device", "It stores data permanently like a hard disk"], a: 1, e: "The CPU's main components are the Memory Unit (MU), Control Unit (CU), and Arithmetic Logic Unit (ALU)." },
+                { q: "What is the key difference between RAM and a Hard Disk?", o: ["RAM is storage, Hard Disk is memory", "RAM is faster and temporary, Hard Disk is slower and permanent", "RAM is an input device, Hard Disk is an output device", "There is no difference"], a: 1, e: "RAM is for short-term active tasks (volatile), while the Hard Disk is for long-term storage (non-volatile)." },
+                { q: "Your computer is on, but the screen is blank. You've checked the monitor's power. What is the MOST likely next part to check?", o: ["The mouse connection", "The cable connecting the CPU and monitor", "The printer power", "The keyboard"], a: 1, e: "The monitor receives its signal from the CPU through a cable. If this cable is loose, the screen will be blank." },
+                { q: "Why is a computer's 'lack of IQ' considered a limitation?", o: ["It makes it slow", "It cannot make creative decisions or think for itself", "It cannot store data", "It makes a lot of mistakes"], a: 1, e: "Because it lacks intelligence, a computer cannot solve a problem it hasn't been programmed to handle or think outside the box." },
+                { q: "Which of these devices would be LEAST useful for an artist who wants to draw digitally?", o: ["A scanner", "A light pen", "A printer", "A graphics tablet"], a: 2, e: "A printer is an output device for creating hard copies. The other devices are all used for input, especially for creating digital art." },
+                { q: "You delete a file. How can you permanently remove it from your computer?", o: ["Drag it to the desktop", "Open it again", "Empty the Recycle Bin", "Restart the computer"], a: 2, e: "Files in the Recycle Bin still take up space. You must empty the Recycle Bin to permanently delete them." },
+                { q: "A doctor is using a computer to look at an X-ray. What kind of device is the screen showing the X-ray?", o: ["Input", "Output", "Storage", "Processing"], a: 1, e: "The screen (monitor) is displaying information, which makes it an output device." },
+                { q: "A shopkeeper uses a device to read the black and white stripes on a product. What is this device called?", o: ["Webcam", "Scanner", "Barcode Reader", "Printer"], a: 2, e: "A Barcode Reader is a special type of input device designed to read barcodes quickly." },
+                { q: "Which statement correctly describes the relationship between hardware and software?", o: ["Hardware tells the software what to do", "They are the same thing", "Software tells the hardware what to do", "They are not related"], a: 2, e: "Software is the set of instructions, and hardware is the physical machinery that carries out those instructions." },
+                { q: "You are editing a drawing in MS Paint. To reverse the last FIVE actions you did, what should you do?", o: ["Press Ctrl + R five times", "Press the Redo button five times", "Press Ctrl + Z five times", "Close and reopen the program"], a: 2, e: "The Undo command (Ctrl + Z) can be used multiple times to reverse a sequence of recent actions." },
+                { q: "To protect your computer from a sudden power outage, you should use a...", o: ["Scanner", "UPS (Uninterruptible Power Supply)", "Modem", "Router"], a: 1, e: "A UPS provides battery backup, giving you time to save your work and shut down properly during a power failure." },
+                { q: "Which of the following is NOT a feature of a computer?", o: ["High Speed", "Feelings", "Accuracy", "Large Storage"], a: 1, e: "Computers are machines and do not have emotions or feelings." },
+                { q: "What is a 'file extension' (e.g., .jpg, .txt)?", o: ["The file's nickname", "The first part of the file's name", "A code that tells the computer what type of file it is", "The date the file was created"], a: 2, e: "The file extension helps the operating system understand what kind of data is in the file and which program should open it." },
+                { q: "What does UPI, used in apps like Google Pay, stand for?", o: ["Unified Payments Interface", "Universal Payment Information", "United Pay In", "Uniform Payments Internet"], a: 0, e: "UPI is a system that powers multiple bank accounts into a single mobile application." },
+                { q: "If you press the 'Home' key on your keyboard while typing in MS Word, what happens?", o: ["The cursor goes to the start of the document", "The cursor goes to the start of the line", "It opens the home page of your browser", "It saves the document"], a: 1, e: "The 'Home' key moves the cursor to the beginning of the current line of text." },
+                { q: "What is the difference between 'Save' and 'Save As'?", o: ["There is no difference", "'Save' updates the current file, 'Save As' creates a new file or renames it", "'Save As' is faster than 'Save'", "'Save' prints the file, 'Save As' saves it"], a: 1, e: "Use 'Save' to quickly update an existing file. Use 'Save As' to save a new file for the first time or to save an existing file with a new name." },
+                { q: "Which of these devices uses both input and output functions for its main purpose?", o: ["Printer", "Scanner", "Touchscreen Monitor", "Speakers"], a: 2, e: "A touchscreen monitor is an output device (displaying the screen) and an input device (accepting touch commands)." },
+                { q: "A computer cannot work without a(n)...", o: ["Printer", "Internet connection", "Operating System", "Mouse"], a: 2, e: "The Operating System (like Windows) is the main software that manages all the hardware and other software." },
+                { q: "Which MS Word shortcut key opens the 'Open' dialog box?", o: ["Ctrl + S", "Ctrl + N", "Ctrl + O", "Ctrl + P"], a: 2, e: "Ctrl + O is the standard shortcut to open an existing file." },
+                { q: "Which of the following is an example of a 'wearable' computer?", o: ["A laptop", "A smartphone", "A smart watch", "A desktop"], a: 2, e: "A smart watch is a computing device designed to be worn on your body." },
+                { q: "X is a CPU component that stores info. Y performs math operations. Identify X and Y.", o: ["X=CU, Y=ALU", "X=MU, Y=CU", "X=MU, Y=ALU", "X=ALU, Y=MU"], a: 2, e: "The Memory Unit (MU) stores information, and the Arithmetic Logic Unit (ALU) performs calculations." },
+                { q: "You have a car facing left in MS Paint. Which operation makes it face right?", o: ["Rotate 180°", "Flip Vertical", "Flip Horizontal", "Rotate Left 90°"], a: 2, e: "Flipping horizontally creates a perfect mirror image from left to right." },
+                { q: "To see how your MS Word document will look on paper before printing, you should use ___.", o: ["View Layout", "Read Mode", "Print Preview", "Draft View"], a: 2, e: "Print Preview shows a mock-up of the final printed page." },
+                { q: "What is a major difference between old CRT and modern LCD monitors?", o: ["CRTs are lighter", "CRTs use less power", "CRTs are much larger and heavier", "CRTs have better color"], a: 2, e: "CRT monitors were bulky and heavy compared to thin, lightweight LCD monitors." },
+                { q: "You are in the middle of a line in MS Word. Which key takes you to the END of the line?", o: ["End key", "Home key", "Page Down", "Right Arrow"], a: 0, e: "The 'End' key jumps the cursor directly to the end of the current line." },
+                { q: "What is the correct sequence to save a new file in MS Paint?", o: ["File->Save->Type Name", "File->Save As->Type Name->Click Save", "Edit->Save->Type Name", "Click Save Button->Type Name"], a: 1, e: "For a new file, you must use 'Save As' to give it a name and location." },
+                { q: "Why is Read-Only Memory (ROM) non-volatile?", o: ["It's very fast", "It's a type of software", "It holds data without power", "It can be easily changed"], a: 2, e: "Non-volatile means it retains its contents even when the power is turned off, which is essential for start-up instructions." },
+                { q: "A plotter is a special type of printer. What is it typically used for?", o: ["Printing photos", "Printing books", "Printing large architectural drawings", "Printing on fabric"], a: 2, e: "Plotters are designed for high-precision, large-format printing like blueprints and maps." },
+                { q: "In MS Word, the 'Format Painter' tool is used for what purpose?", o: ["To paint pictures in Word", "To copy text", "To copy formatting from one text to another", "To change the page color"], a: 2, e: "Format Painter copies the style (font, size, color, etc.) of one selection to another." },
+                { q: "A user presses Ctrl+B and then Ctrl+I on selected text in MS Word. What will the text look like?", o: ["Bold", "Italic", "Underlined", "Bold and Italic"], a: 3, e: "These formatting commands are cumulative. The text will be both bold and italicized." },
+                { q: "How does a search engine like Google find information on the internet?", o: ["It asks a librarian", "It guesses", "It uses programs to 'crawl' and index web pages", "It reads every book in the world"], a: 2, e: "Search engines use automated programs called crawlers or spiders to discover and index content on the web." },
+                { q: "What is the function of the 'File Explorer' in Windows?", o: ["To explore the internet", "To manage and organize files and folders", "To fix computer errors", "To chat with friends"], a: 1, e: "File Explorer is the primary tool for browsing and managing the file system." },
+                { q: "Why is a 'smartboard' considered an interactive device?", o: ["It is very smart", "It can connect to the internet", "Users can touch it to control the computer", "It has a bright display"], a: 2, e: "Its interactivity comes from the ability to control the computer by touching the board's surface." },
+                { q: "What is the key difference between a 'joystick' and a 'mouse'?", o: ["A joystick has more buttons", "A mouse is only for laptops", "A joystick controls with a stick, mainly for games", "A mouse is wireless, a joystick is not"], a: 2, e: "While both are pointing devices, their physical design and primary use cases are different." },
+                { q: "What is the purpose of the Recycle Bin?", o: ["To permanently delete files", "To make files smaller", "To temporarily store deleted files for recovery", "To organize pictures"], a: 2, e: "It acts as a safety net, allowing you to restore files you may have deleted by accident." },
+                { q: "A user wants to copy only the color of a specific flower from a photo in MS Paint to use for text. Which tool should they use?", o: ["Fill with Color", "Color Picker", "Brush", "Pencil"], a: 1, e: "The Color Picker (eyedropper tool) selects an existing color from the image." }
+            ]
+        };
+
+        let currentQuiz = [];
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userAnswers = [];
+        let timerInterval;
+        let timeLeft = 15 * 60; // 15 minutes for the quiz
+
+        const quizHome = document.getElementById('quiz-home');
+        const quizContainer = document.getElementById('quiz-container');
+        const resultsContainer = document.getElementById('results-container');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const nextButton = document.getElementById('next-button');
+        const questionCounter = document.getElementById('question-counter');
+        const progressBar = document.getElementById('progress-bar');
+        const timerDisplay = document.getElementById('timer');
+
+        function startQuiz(level) {
+            const questions = questionBank[level];
+            currentQuiz = questions.sort(() => 0.5 - Math.random()).slice(0, 25);
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = [];
+            timeLeft = 15 * 60;
+
+            quizHome.classList.add('hidden');
+            resultsContainer.classList.add('hidden');
+            quizContainer.classList.remove('hidden');
+
+            displayQuestion();
+            startTimer();
+        }
+
+        function displayQuestion() {
+            if (currentQuestionIndex >= currentQuiz.length) {
+                showResults();
+                return;
+            }
+
+            const question = currentQuiz[currentQuestionIndex];
+            questionText.textContent = question.q;
+            optionsContainer.innerHTML = '';
+            
+            question.o.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.textContent = option;
+                button.classList.add('p-4', 'border-2', 'rounded-lg', 'text-left', 'text-lg', 'quiz-option');
+                button.onclick = () => selectAnswer(index, button);
+                optionsContainer.appendChild(button);
+            });
+
+            questionCounter.textContent = `Question ${currentQuestionIndex + 1} / ${currentQuiz.length}`;
+            progressBar.style.width = `${((currentQuestionIndex + 1) / currentQuiz.length) * 100}%`;
+            nextButton.disabled = true;
+        }
+
+        function selectAnswer(selectedIndex, button) {
+            // Disable all options after one is selected
+            Array.from(optionsContainer.children).forEach(btn => btn.disabled = true);
+            
+            // Mark the selected button
+            button.classList.add('selected');
+
+            userAnswers[currentQuestionIndex] = selectedIndex;
+            nextButton.disabled = false;
+        }
+        
+        function nextQuestion() {
+            currentQuestionIndex++;
+            displayQuestion();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerDisplay.textContent = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    showResults();
+                }
+            }, 1000);
+        }
+
+        function showResults() {
+            clearInterval(timerInterval);
+            
+            // Calculate score
+            score = 0;
+            for (let i = 0; i < currentQuiz.length; i++) {
+                if (userAnswers[i] === currentQuiz[i].a) {
+                    score++;
+                }
+            }
+            
+            quizContainer.classList.add('hidden');
+            resultsContainer.classList.remove('hidden');
+
+            const resultTitle = document.getElementById('result-title');
+            const resultScore = document.getElementById('result-score');
+            const answersSummary = document.getElementById('answers-summary');
+
+            if (score / currentQuiz.length >= 0.8) {
+                resultTitle.textContent = "🏆 Excellent! You're a Computer Pro! 🏆";
+            } else if (score / currentQuiz.length >= 0.5) {
+                resultTitle.textContent = "👍 Great Job! Keep Learning! 👍";
+            } else {
+                resultTitle.textContent = "😊 Good Try! Practice Makes Perfect! 😊";
+            }
+
+            resultScore.textContent = `You scored ${score} out of ${currentQuiz.length}`;
+            answersSummary.innerHTML = '';
+
+            currentQuiz.forEach((question, index) => {
+                const userAnswerIndex = userAnswers[index];
+                const isCorrect = userAnswerIndex === question.a;
+                
+                const resultDiv = document.createElement('div');
+                resultDiv.classList.add('p-4', 'mb-4', 'rounded-lg', 'border');
+                resultDiv.classList.add(isCorrect ? 'bg-green-50' : 'bg-red-50');
+                
+                let summaryHTML = `<p class="font-bold">${index + 1}. ${question.q}</p>`;
+                if (isCorrect) {
+                    summaryHTML += `<p class="text-green-700 mt-2">✔️ You answered: ${question.o[userAnswerIndex]}</p>`;
+                } else {
+                    summaryHTML += `<p class="text-red-700 mt-2">❌ You answered: ${userAnswerIndex !== undefined ? question.o[userAnswerIndex] : 'No Answer'}</p>`;
+                    summaryHTML += `<p class="text-green-700 mt-1">✔️ Correct answer: ${question.o[question.a]}</p>`;
+                    summaryHTML += `<p class="italic text-gray-600 mt-2">Explanation: ${question.e}</p>`;
+                }
+                resultDiv.innerHTML = summaryHTML;
+                answersSummary.appendChild(resultDiv);
+            });
+        }
+        
+        function resetQuiz() {
+            resultsContainer.classList.add('hidden');
+            quizHome.classList.remove('hidden');
+        }
+
+    </script>
+</body>
+</html>
+
